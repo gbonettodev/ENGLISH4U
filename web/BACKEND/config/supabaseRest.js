@@ -1,7 +1,9 @@
 require('dotenv').config();
 
-const baseUrl = (process.env.SUPABASE_URL || '').trim().replace(/\/+$/, '');
-const secretKey = (process.env.SUPABASE_SECRET_KEY || '').trim();
+const baseUrl = (process.env.SUPABASE_URL || process.env.NEXT_PUBLIC_SUPABASE_URL || '')
+  .trim()
+  .replace(/\/+$/, '');
+const secretKey = (process.env.SUPABASE_SECRET_KEY || process.env.SUPABASE_SERVICE_ROLE_KEY || '').trim();
 
 if (!baseUrl || !secretKey) {
   throw new Error('Configure SUPABASE_URL e SUPABASE_SECRET_KEY no ambiente privado da API.');

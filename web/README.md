@@ -16,7 +16,7 @@ npm ci
 if (-not (Test-Path .env)) { Copy-Item .env.example .env }
 ```
 
-Preencha `SUPABASE_URL`, `SUPABASE_SECRET_KEY` e `JWT_SECRET` (valor aleatório de pelo menos 32 caracteres). Ajuste `PORT` e `WEB_ORIGIN` se usar portas diferentes. A chave privada do Supabase fica somente no ambiente da API.
+Preencha `SUPABASE_URL`, `SUPABASE_SECRET_KEY` e `JWT_SECRET` (valor aleatório de pelo menos 32 caracteres). O backend também reconhece `NEXT_PUBLIC_SUPABASE_URL` e `SUPABASE_SERVICE_ROLE_KEY` para compatibilidade, mas mantenha a chave privada somente no ambiente da API. Ajuste `PORT` e `WEB_ORIGIN` se usar portas diferentes.
 
 Para configurar o administrador, execute todas as migrations no Supabase e cadastre normalmente uma conta para o e-mail escolhido. Depois, defina `ADMIN_EMAIL` com esse e-mail na API. Ao entrar, essa conta passa a ter perfil administrativo. Contas criadas normalmente permanecem como alunos e não podem criar, editar ou excluir questões.
 
@@ -40,7 +40,9 @@ Defina `VITE_API_BASE_URL` em `FRONTEND/.env` para a URL da API, por exemplo `ht
 
 ## Verificação e publicação
 
-Em `FRONTEND/`, execute `npm run lint` e `npm run build`. Na Vercel, use `FRONTEND` como raiz do site e `BACKEND` como raiz da API. No projeto do site, defina `VITE_API_BASE_URL` como a URL HTTPS pública do projeto da API (sem barra final). No projeto da API, inclua a origem exata do site publicado em `WEB_ORIGIN`, além das origens locais necessárias. Sem `VITE_API_BASE_URL`, o site não enviará chamadas de API para o próprio domínio.
+Em `FRONTEND/`, execute `npm run lint` e `npm run build`. Na Vercel, use `FRONTEND` como raiz do site e `BACKEND` como raiz da API.
+
+No projeto do **frontend**, defina `VITE_API_BASE_URL` como a URL HTTPS pública da API, sem barra final. No projeto do **backend**, defina `SUPABASE_URL`, `SUPABASE_SECRET_KEY`, `JWT_SECRET` e `WEB_ORIGIN`. `WEB_ORIGIN` deve ser a origem exata do site publicado; não inclua caminho nem barra final. Sem `VITE_API_BASE_URL`, o site não enviará chamadas de API para o próprio domínio.
 
 Use a URL HTTPS da API também no Mobile, por meio de `EXPO_PUBLIC_API_BASE_URL`.
 
