@@ -38,6 +38,8 @@ Defina `VITE_API_BASE_URL` em `FRONTEND/.env` para a URL da API, por exemplo `ht
 
 ## Verificação e publicação
 
-Em `FRONTEND/`, execute `npm run lint` e `npm run build`. Na Vercel, use `FRONTEND` como raiz do site e `BACKEND` como raiz da API. Defina as variáveis em cada ambiente e use a URL HTTPS da API no site e no Mobile.
+Em `FRONTEND/`, execute `npm run lint` e `npm run build`. Na Vercel, use `FRONTEND` como raiz do site e `BACKEND` como raiz da API. No projeto do site, defina `VITE_API_BASE_URL` como a URL HTTPS pública do projeto da API (sem barra final). No projeto da API, inclua a origem exata do site publicado em `WEB_ORIGIN`, além das origens locais necessárias. Sem `VITE_API_BASE_URL`, o site não enviará chamadas de API para o próprio domínio.
+
+Use a URL HTTPS da API também no Mobile, por meio de `EXPO_PUBLIC_API_BASE_URL`.
 
 A documentação técnica consolidada é distribuída com a entrega acadêmica.

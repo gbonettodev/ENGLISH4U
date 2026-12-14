@@ -1,7 +1,7 @@
 import { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import '../styles/styles.css'; // Corrigido: caminho relativo para src/styles
-import { API_BASE_URL, readApiResponse } from '../lib/api';
+import { apiUrl, readApiResponse } from '../lib/api';
 
 function Login() {
   const [email, setEmail] = useState('');
@@ -19,7 +19,7 @@ function Login() {
 
     try {
       const response = await fetch(
-        `${API_BASE_URL}/auth/login`,
+        apiUrl('/auth/login'),
         {
           method: 'POST',
           headers: {

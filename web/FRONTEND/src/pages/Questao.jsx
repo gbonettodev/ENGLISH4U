@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react';
 import { useParams, useNavigate } from 'react-router-dom';
 import '../styles/styles.css';
-import { API_BASE_URL } from '../lib/api';
+import { apiUrl } from '../lib/api';
 import { displayVestibularName, isDemonstrationQuestion } from '../lib/vestibulares';
 
 function Questao() {
@@ -21,7 +21,7 @@ function Questao() {
     let mounted = true;
     (async () => {
       try {
-        const response = await fetch(`${API_BASE_URL}/api/questoes/id/${id}`, { headers: { Authorization: `Bearer ${token}` } });
+        const response = await fetch(apiUrl(`/api/questoes/id/${id}`), { headers: { Authorization: `Bearer ${token}` } });
         const data = await response.json();
         if (response.status === 401) { localStorage.removeItem('jwtToken'); navigate('/', { replace: true }); return; }
         if (!response.ok) throw new Error(data.erro || 'Não foi possível buscar a questão.');
@@ -38,7 +38,7 @@ function Questao() {
     setChecando(true);
     setErro('');
     try {
-      const response = await fetch(`${API_BASE_URL}/api/questoes/verificar`, {
+      const response = await fetch(apiUrl('/api/questoes/verificar'), {
         method: 'POST',
         headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${token}` },
         body: JSON.stringify({ idq: questao.idq, respostaUsuario: selecionada }),
@@ -60,7 +60,7 @@ function Questao() {
     setExcluindo(true);
     setErro('');
     try {
-      const response = await fetch(`${API_BASE_URL}/api/questoes/id/${questao.idq}`, {
+      const response = await fetch(apiUrl(`/api/questoes/id/${questao.idq}`), {
         method: 'DELETE',
         headers: { Authorization: `Bearer ${token}` },
       });

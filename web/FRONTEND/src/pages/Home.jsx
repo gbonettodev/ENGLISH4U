@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
-import { API_BASE_URL } from '../lib/api';
+import { apiUrl } from '../lib/api';
 import { displayVestibularName, getVestibularFilterOptions, isDemonstrationQuestion } from '../lib/vestibulares';
 
 function Home() {
@@ -35,8 +35,8 @@ function Home() {
 
       const queryString = params.toString();
       const url = queryString
-        ? `${API_BASE_URL}/api/questoes?${queryString}`
-        : `${API_BASE_URL}/api/questoes`;
+        ? apiUrl(`/api/questoes?${queryString}`)
+        : apiUrl('/api/questoes');
 
       const response = await fetch(url, {
         headers: {
@@ -65,7 +65,7 @@ function Home() {
 
     async function carregarInicial() {
       try {
-        const response = await fetch(`${API_BASE_URL}/api/questoes`, {
+        const response = await fetch(apiUrl('/api/questoes'), {
           headers: {
             Authorization: `Bearer ${token}`
           }
@@ -90,7 +90,7 @@ function Home() {
     let mounted = true;
     async function carregarOpcoes() {
       try {
-        const response = await fetch(`${API_BASE_URL}/api/opcoes`, {
+        const response = await fetch(apiUrl('/api/opcoes'), {
           headers: { Authorization: `Bearer ${token}` },
         });
         if (!response.ok) throw new Error('Não foi possível carregar os filtros.');
