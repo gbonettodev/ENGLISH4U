@@ -11,15 +11,19 @@ function createToken(user) {
   if (!process.env.JWT_SECRET || process.env.JWT_SECRET.length < 32) {
     throw new Error('JWT_SECRET precisa ter pelo menos 32 caracteres.');
   }
+  const adminEmail = (process.env.ADMIN_EMAIL || '').trim().toLowerCase();
+  const role = adminEmail && String(user.email || '').trim().toLowerCase() === adminEmail ? 'admin' : 'aluno';
   return jwt.sign(
-    { id: user.idu, email: user.email },
+    { id: user.idu, email: user.email, role },
     process.env.JWT_SECRET,
     { expiresIn: '7d', issuer: 'english4u-api', audience: 'english4u-clients' },
   );
 }
 
 function publicUser(user) {
-  return { id: user.idu, nome: user.nome, email: user.email };
+  const adminEmail = (process.env.ADMIN_EMAIL || '').trim().toLowerCase();
+  const role = adminEmail && String(user.email || '').trim().toLowerCase() === adminEmail ? 'admin' : 'aluno';
+  return { id: user.idu, nome: user.nome, email: user.email, role };
 }
 
 async function register(req, res) {

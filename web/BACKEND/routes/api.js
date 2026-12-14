@@ -1,6 +1,7 @@
 const express = require('express');
 const questaoController = require('../controllers/questaoController');
 const requireAuth = require('../middleware/requireAuth');
+const requireAdmin = require('../middleware/requireAdmin');
 
 const router = express.Router();
 
@@ -15,9 +16,9 @@ router.get('/questoes/vestibular/:vestibular', questaoController.buscarPorVestib
 router.get('/questoes/dificuldade/:dificuldade', questaoController.buscarPorDificuldade);
 router.get('/questoes/topico/:topico', questaoController.buscarPorTopico);
 router.get('/questoes/ano/:ano', questaoController.buscarPorAno);
-router.post('/questoes', questaoController.createQuestao);
-router.put('/questoes/id/:id', questaoController.updateQuestao);
-router.delete('/questoes/id/:id', questaoController.deleteQuestao);
+router.post('/questoes', requireAdmin, questaoController.createQuestao);
+router.put('/questoes/id/:id', requireAdmin, questaoController.updateQuestao);
+router.delete('/questoes/id/:id', requireAdmin, questaoController.deleteQuestao);
 router.post('/questoes/verificar', questaoController.verificarResposta);
 
 module.exports = router;

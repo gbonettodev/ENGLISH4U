@@ -18,6 +18,8 @@ if (-not (Test-Path .env)) { Copy-Item .env.example .env }
 
 Preencha `SUPABASE_URL`, `SUPABASE_SECRET_KEY` e `JWT_SECRET` (valor aleatório de pelo menos 32 caracteres). Ajuste `PORT` e `WEB_ORIGIN` se usar portas diferentes. A chave privada do Supabase fica somente no ambiente da API.
 
+Para configurar o administrador, execute todas as migrations no Supabase e cadastre normalmente uma conta para o e-mail escolhido. Depois, defina `ADMIN_EMAIL` com esse e-mail na API. Ao entrar, essa conta passa a ter perfil administrativo. Contas criadas normalmente permanecem como alunos e não podem criar, editar ou excluir questões.
+
 ```powershell
 npm run dev
 ```
