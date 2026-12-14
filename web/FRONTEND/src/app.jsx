@@ -9,6 +9,12 @@ import Sobre from './pages/Sobre.jsx'; // A página do grupo Men's Caves
 import QuestaoForm from './pages/QuestaoForm.jsx';
 
 function App() {
+  const usuario = (() => {
+    try { return JSON.parse(localStorage.getItem('usuario') || 'null'); }
+    catch { return null; }
+  })();
+  const isAdmin = usuario?.role === 'admin';
+
   return (
     <Routes>
       {/* Raiz do site mostra o Login */}
@@ -21,8 +27,8 @@ function App() {
       <Route path="/cadastro" element={<Cadastro />} />
 
       {/* Rota para a tela de uma Questão específica */}
-      <Route path="/questao/nova" element={<QuestaoForm />} />
-      <Route path="/questao/:id/editar" element={<QuestaoForm />} />
+      <Route path="/questao/nova" element={isAdmin ? <QuestaoForm /> : <Navigate to="/home" replace />} />
+      <Route path="/questao/:id/editar" element={isAdmin ? <QuestaoForm /> : <Navigate to="/home" replace />} />
       <Route path="/questao/:id" element={<Questao />} />
 
       {/* Rota para a página Sobre do Men's Caves */}

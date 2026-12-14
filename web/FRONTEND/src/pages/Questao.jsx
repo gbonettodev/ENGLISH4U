@@ -55,7 +55,7 @@ function Questao() {
   }
 
   async function excluirQuestao() {
-    if (!questao || !isOwner || excluindo) return;
+    if (!questao || !isAdmin || excluindo) return;
     if (!window.confirm('Excluir esta questão? Essa ação não pode ser desfeita.')) return;
     setExcluindo(true);
     setErro('');
@@ -83,14 +83,14 @@ function Questao() {
   if (!questao) return <main><p className="no-questions">Carregando questão...</p></main>;
 
   const alternativas = ['a', 'b', 'c', 'd'];
-  const isOwner = Number(usuario?.id) === Number(questao.usuario_id) && Boolean(questao.usuario_id);
+  const isAdmin = usuario?.role === 'admin';
 
   return (
     <main>
       <section className="panel question-detail">
         <div className="detail-actions">
           <button className="secondary" onClick={() => navigate('/home')}>← Voltar</button>
-          {isOwner && <div className="owner-actions">
+          {isAdmin && <div className="owner-actions">
             <button className="secondary" disabled={excluindo} onClick={() => navigate(`/questao/${questao.idq}/editar`)}>Editar questão</button>
             <button className="delete-question" disabled={excluindo} onClick={excluirQuestao}>{excluindo ? 'Excluindo…' : 'Excluir questão'}</button>
           </div>}

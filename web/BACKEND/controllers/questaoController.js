@@ -241,14 +241,14 @@ exports.updateQuestao = async (req, res) => {
       data.topico_id = await resolveCatalogId('topicos', 'topico_id', 'topico_nome', body, 't_nome', 'idt', 'tema');
     }
     const rows = await supabase.update('questoes', {
-      idq: `eq.${req.params.id}`, usuario_id: `eq.${req.user.id}`,
+      idq: `eq.${req.params.id}`,
     }, data);
     if (rows[0]) return res.json(rows[0]);
     const exists = await supabase.select('questoes', {
       select: 'idq', idq: `eq.${req.params.id}`, limit: 1,
     });
     if (!exists.length) return res.status(404).json({ erro: 'Questão não encontrada.' });
-    return res.status(403).json({ erro: 'Você só pode editar questões criadas pela sua conta.' });
+    return res.status(403).json({ erro: 'Somente administradores podem editar questões.' });
   } catch (error) {
     return sendDatabaseError(res, error, 'Erro ao atualizar questão');
   }
@@ -257,14 +257,14 @@ exports.updateQuestao = async (req, res) => {
 exports.deleteQuestao = async (req, res) => {
   try {
     const rows = await supabase.remove('questoes', {
-      idq: `eq.${req.params.id}`, usuario_id: `eq.${req.user.id}`,
+      idq: `eq.${req.params.id}`,
     });
     if (rows[0]) return res.json({ mensagem: 'Questão removida.', questao: rows[0] });
     const exists = await supabase.select('questoes', {
       select: 'idq', idq: `eq.${req.params.id}`, limit: 1,
     });
     if (!exists.length) return res.status(404).json({ erro: 'Questão não encontrada.' });
-    return res.status(403).json({ erro: 'Você só pode remover questões criadas pela sua conta.' });
+    return res.status(403).json({ erro: 'Somente administradores podem remover questões.' });
   } catch (error) {
     return sendDatabaseError(res, error, 'Erro ao remover questão');
   }

@@ -5,6 +5,11 @@ import { displayVestibularName, getVestibularFilterOptions, isDemonstrationQuest
 
 function Home() {
   const navigate = useNavigate();
+  const usuario = (() => {
+    try { return JSON.parse(localStorage.getItem('usuario') || 'null'); }
+    catch { return null; }
+  })();
+  const isAdmin = usuario?.role === 'admin';
 
   const [questoes, setQuestoes] = useState([]);
   const [vestibular, setVestibular] = useState('');
@@ -124,9 +129,11 @@ function Home() {
           </div>
           
           <div className="nav-actions">
-            <button className="btn-nav btn-create-question" onClick={() => navigate('/questao/nova')}>
-              Criar questão
-            </button>
+            {isAdmin && (
+              <button className="btn-nav btn-create-question" onClick={() => navigate('/questao/nova')}>
+                Criar questão
+              </button>
+            )}
             <button
               className="secondary btn-nav"
               onClick={() => navigate('/sobre')}

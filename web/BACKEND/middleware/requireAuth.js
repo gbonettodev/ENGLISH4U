@@ -18,7 +18,7 @@ function requireAuth(req, res, next) {
     if (!Number.isSafeInteger(id) || id <= 0) {
       return res.status(401).json({ erro: 'Sessão inválida. Entre novamente.' });
     }
-    req.user = { id, email: payload.email };
+    req.user = { id, email: payload.email, role: payload.role || 'aluno' };
     return next();
   } catch {
     return res.status(401).json({ erro: 'Sua sessão expirou. Entre novamente.' });
