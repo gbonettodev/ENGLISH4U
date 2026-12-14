@@ -1,4 +1,6 @@
+import { useEffect, useState } from 'react';
 import { Routes, Route, Navigate } from 'react-router-dom';
+import { API_BASE_URL } from './lib/api';
 
 // Importando todas as páginas do seu sistema
 import Login from './pages/Login.jsx'; 
@@ -9,11 +11,34 @@ import Sobre from './pages/Sobre.jsx'; // A página do grupo Men's Caves
 import QuestaoForm from './pages/QuestaoForm.jsx';
 
 function App() {
-  const usuario = (() => {
+  const [usuario, setUsuario] = useState(() => {
     try { return JSON.parse(localStorage.getItem('usuario') || 'null'); }
     catch { return null; }
-  })();
+  });
   const isAdmin = usuario?.role === 'admin';
+
+  useEffect(() => {
+    const token = localStorage.getItem('jwtToken');
+    if (!token) return;
+
+    let active = true;
+    fetch(`${API_BASE_URL}/auth/me`, {
+      headers: { Authorization: `Bearer ${token}` },
+    })
+      .then(async (response) => {
+        const data = await response.json();
+        if (!response.ok) throw new Error(data.erro || 'Não foi possível validar a sessão.');
+        if (active && localStorage.getItem('jwtToken') === token) {
+          localStorage.setItem('usuario', JSON.stringify(data.usuario));
+          setUsuario(data.usuario);
+        }
+      })
+      .catch((error) => {
+        if (active) console.error('Erro ao atualizar o perfil da sessão:', error);
+      });
+
+    return () => { active = false; };
+  }, []);
 
   return (
     <Routes>
