@@ -1,7 +1,7 @@
 import { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import '../styles/styles.css'; // Corrigido: caminho relativo para src/styles
-import { API_BASE_URL } from '../lib/api';
+import { API_BASE_URL, readApiResponse } from '../lib/api';
 
 function Login() {
   const [email, setEmail] = useState('');
@@ -32,7 +32,7 @@ function Login() {
         }
       );
 
-      const dados = await response.json();
+      const dados = await readApiResponse(response);
 
       if (response.ok) {
         localStorage.setItem('jwtToken', dados.token);
@@ -52,7 +52,7 @@ function Login() {
       }
     } catch (error) {
       console.error(error);
-      setMensagem('Erro de conexão com servidor');
+      setMensagem(error.message || 'Erro de conexão com servidor');
       setTipoMensagem('erro');
       setLoading(false);
     }
