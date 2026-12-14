@@ -1,7 +1,7 @@
 import { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import '../styles/styles.css'; 
-import { API_BASE_URL } from '../lib/api';
+import { API_BASE_URL, readApiResponse } from '../lib/api';
 
 function Cadastro() {
   const navigate = useNavigate();
@@ -25,7 +25,7 @@ function Cadastro() {
         body: JSON.stringify({ nome, email, senha }),
       });
 
-      const dados = await resposta.json();
+      const dados = await readApiResponse(resposta);
 
       if (resposta.ok) {
         if (!dados.token || !dados.usuario) {
