@@ -3,6 +3,14 @@ const fallbackApiBase = import.meta.env.DEV ? 'http://localhost:3000' : '';
 
 export const API_BASE_URL = (configuredApiBase || fallbackApiBase).replace(/\/$/, '');
 
+export function apiUrl(path) {
+  if (!API_BASE_URL) {
+    throw new Error('API não configurada. Defina VITE_API_BASE_URL com a URL pública da API.');
+  }
+
+  return `${API_BASE_URL}${path}`;
+}
+
 export async function readApiResponse(response) {
   const body = await response.text();
 

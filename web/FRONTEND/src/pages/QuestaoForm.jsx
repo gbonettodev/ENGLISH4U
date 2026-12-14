@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useState } from 'react';
 import { useNavigate, useParams } from 'react-router-dom';
-import { API_BASE_URL } from '../lib/api';
+import { apiUrl } from '../lib/api';
 import '../styles/styles.css';
 import { getVestibularFormOptions } from '../lib/vestibulares';
 
@@ -35,8 +35,8 @@ function QuestionForm() {
       try {
         const requestOptions = { headers: { Authorization: `Bearer ${token}` } };
         const [response, questionResponse] = await Promise.all([
-          fetch(`${API_BASE_URL}/api/opcoes`, requestOptions),
-          id ? fetch(`${API_BASE_URL}/api/questoes/id/${id}`, requestOptions) : null,
+          fetch(apiUrl('/api/opcoes'), requestOptions),
+          id ? fetch(apiUrl(`/api/questoes/id/${id}`), requestOptions) : null,
         ]);
         if (!active) return;
         if (response.status === 401 || questionResponse?.status === 401) {
@@ -114,7 +114,7 @@ function QuestionForm() {
     };
     setSaving(true);
     try {
-      const response = await fetch(`${API_BASE_URL}/api/questoes${id ? `/id/${id}` : ''}`, {
+      const response = await fetch(apiUrl(`/api/questoes${id ? `/id/${id}` : ''}`), {
         method: id ? 'PUT' : 'POST',
         headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${token}` },
         body: JSON.stringify(body),

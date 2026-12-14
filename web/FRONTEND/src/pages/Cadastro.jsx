@@ -1,7 +1,7 @@
 import { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import '../styles/styles.css'; 
-import { API_BASE_URL, readApiResponse } from '../lib/api';
+import { apiUrl, readApiResponse } from '../lib/api';
 
 function Cadastro() {
   const navigate = useNavigate();
@@ -19,7 +19,7 @@ function Cadastro() {
     setLoading(true);
 
     try {
-      const resposta = await fetch(`${API_BASE_URL}/auth/register`, {
+      const resposta = await fetch(apiUrl('/auth/register'), {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ nome, email, senha }),
